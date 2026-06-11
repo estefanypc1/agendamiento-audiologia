@@ -176,6 +176,17 @@ Cada `git push` a `main` genera un despliegue de producción automático; cada p
 
 > Cuando exista la API real, agregar `NEXT_PUBLIC_API_URL` en **Vercel → Project → Settings → Environment Variables**.
 
+### Dokploy (servidor propio / VPS)
+
+El repositorio incluye un `Dockerfile` de producción (build multietapa con `output: "standalone"`), así que también puede desplegarse en cualquier servidor con [Dokploy](https://dokploy.com):
+
+1. En el panel de Dokploy: **Create Application** → proveedor **GitHub** → seleccionar `agendamiento-audiologia`, rama `main`.
+2. Build Type: **Dockerfile** (lo detecta en la raíz). El contenedor expone el puerto **3000**.
+3. En **Domains**, agregar el dominio propio (ej. `citas.tucentro.com`) apuntando el DNS al servidor; Dokploy genera el certificado HTTPS automáticamente.
+4. Activar el auto-deploy con webhook para que cada `git push` despliegue solo.
+
+> El mismo `Dockerfile` sirve para cualquier plataforma basada en Docker (Coolify, CapRover, Railway, etc.). Vercel lo ignora y usa su propio build, así que ambas opciones conviven sin conflicto.
+
 ---
 
 ## 🎨 Decisiones de diseño
