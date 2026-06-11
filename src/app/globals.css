@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/*
+ * Tema de la aplicación (Tailwind CSS v4).
+ * La paleta `brand` está construida a partir del naranja EXACTO del logo
+ * del Centro Audiológico Especializado (brand-500). Toda la UI usa estos
+ * tonos; no usar los naranjas genéricos de Tailwind.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --color-brand-50: #fef8ee;
+  --color-brand-100: #fdeed6;
+  --color-brand-200: #fadaac;
+  --color-brand-300: #f7c077;
+  --color-brand-400: #f4a945;
+  --color-brand-500: #f2941d; /* naranja del logo */
+  --color-brand-600: #de7f10;
+  --color-brand-700: #b8650f;
+  --color-brand-800: #935013;
+  --color-brand-900: #774213;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Tipografía base generosa: facilita la lectura a adultos mayores. */
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respeta la preferencia del usuario de reducir animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
